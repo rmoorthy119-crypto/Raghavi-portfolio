@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Raghavi Ganesraja Abiganes – Finance & Accounts</title>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef2f5;--surf:#fff;--ink:#12202e;--mut:#4d5e6e;--line:#cdd7de;--acc:#0e6b5c;--accink:#fff;--soft:#dcebe7;--bad:#a4402f;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1923;--surf:#15242f;--ink:#e8eef2;--mut:#9fb0bd;--line:#2a3c49;--acc:#4fc3ad;--accink:#0e1923;--soft:#1b3a38;--bad:#e58a76;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1923;--surf:#15242f;--ink:#e8eef2;--mut:#9fb0bd;--line:#2a3c49;--acc:#4fc3ad;--accink:#0e1923;--soft:#1b3a38;--bad:#e58a76;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 "Instrument Sans",system-ui,sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:0 22px}
+h1,h2,h3{font-family:"Newsreader",Georgia,serif;font-weight:600;line-height:1.15;margin:0}
+a{color:var(--acc)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:6}
+nav .wrap{display:flex;align-items:center;gap:18px;height:54px;overflow-x:auto}
+nav a{color:var(--ink);text-decoration:none;font-size:.92rem;white-space:nowrap}
+nav a:hover{color:var(--acc)}
+nav button{margin-left:auto;background:none;border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:7px 14px;cursor:pointer;font:inherit;font-size:.85rem;white-space:nowrap;transition:background .2s,border-color .2s}
+nav button:hover{background:var(--soft);border-color:var(--acc)}
+.hero{padding:60px 0 50px}
+.grid{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+h1{font-size:clamp(2.4rem,6vw,3.8rem);letter-spacing:-.01em}
+.role{font-size:1.2rem;font-weight:500;margin:14px 0 8px}
+.lede{color:var(--mut);max-width:52ch;margin:0 0 24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 24px;border-radius:8px;text-decoration:none;font:inherit;font-weight:600;letter-spacing:.01em;border:1.5px solid var(--acc);background:transparent;color:var(--acc);cursor:pointer;transition:background .2s,color .2s,transform .15s,box-shadow .2s,filter .2s}
+.btn:hover{background:var(--soft);transform:translateY(-2px);box-shadow:0 6px 16px rgba(14,107,92,.2)}
+.btn:active{transform:translateY(0);box-shadow:none}
+.btn.p{background:var(--acc);color:var(--accink)}
+.btn.p:hover{background:var(--acc);filter:brightness(1.1)}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.card{background:var(--surf);border:1px solid var(--line);border-radius:8px;padding:20px 22px;font-variant-numeric:tabular-nums}
+.card h2{font-size:1.15rem;margin-bottom:10px}
+.row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:.94rem}
+.row .l{flex:1;color:var(--mut)}
+.chk{width:18px;height:18px;border:1.5px solid var(--line);border-radius:50%;display:grid;place-items:center;font-size:.7rem;transition:.3s;color:transparent}
+.row.ok .chk{background:var(--acc);border-color:var(--acc);color:var(--accink)}
+.row.ok .l{color:var(--ink)}
+.diff{display:flex;justify-content:space-between;align-items:baseline;border-top:2px solid var(--ink);margin-top:8px;padding-top:12px;font-weight:600}
+.diff b{font-size:1.5rem;color:var(--bad);transition:color .4s}
+.diff.zero b{color:var(--acc)}
+.cardfoot{display:flex;justify-content:space-between;align-items:center;margin-top:14px;gap:10px}
+.note{font-size:.8rem;color:var(--mut);margin:0}
+section{padding:46px 0;border-top:1px solid var(--line)}
+section h2.t{font-size:2rem;margin-bottom:8px}
+.sub{color:var(--mut);margin:0 0 24px;max-width:60ch}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.stat{background:var(--surf);border:1px solid var(--line);border-radius:8px;padding:18px}
+.stat b{display:block;font:600 2.2rem/1 "Newsreader",serif;color:var(--acc);font-variant-numeric:tabular-nums}
+.stat span{color:var(--mut);font-size:.9rem}
+.steps{display:flex;gap:0;margin:6px 0 18px;overflow-x:auto;padding-bottom:6px}
+.step{flex:1;min-width:104px;text-align:center;background:none;border:0;color:var(--mut);cursor:pointer;font:inherit;font-size:.9rem;position:relative;padding:0 4px}
+.step i{display:grid;place-items:center;width:36px;height:36px;margin:0 auto 6px;border-radius:50%;border:2px solid var(--line);background:var(--surf);font-style:normal;font-weight:600;transition:.3s;position:relative;z-index:1}
+.step::before{content:"";position:absolute;top:17px;left:-50%;width:100%;height:2px;background:var(--line)}
+.step:first-child::before{display:none}
+.step.on i{background:var(--acc);border-color:var(--acc);color:var(--accink)}
+.step.on::before{background:var(--acc)}
+.step.cur{color:var(--ink);font-weight:600}
+.step:hover i{border-color:var(--acc);transform:scale(1.08)}
+.step.cur i{box-shadow:0 0 0 4px var(--soft)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.tab{background:var(--surf);border:1px solid var(--line);color:var(--ink);border-radius:99px;padding:7px 16px;cursor:pointer;font:inherit;font-size:.92rem}
+.tab{min-height:40px;transition:background .2s,color .2s,border-color .2s,transform .15s}
+.tab:hover{border-color:var(--acc);transform:translateY(-1px)}
+.tab:active{transform:none}
+.tab[aria-selected="true"]{background:var(--acc);border-color:var(--acc);color:var(--accink);box-shadow:0 3px 10px rgba(14,107,92,.25)}
+.tags{display:flex;flex-wrap:wrap;gap:10px;min-height:88px}
+.tags span{background:var(--soft);padding:6px 14px;border-radius:99px;animation:pop .35s both}
+@keyframes pop{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}
+details{background:var(--surf);border:1px solid var(--line);border-radius:8px;margin-bottom:12px}
+summary{cursor:pointer;padding:16px 20px;list-style:none;display:flex;gap:16px;justify-content:space-between;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary h3{font-size:1.2rem}
+summary small{display:block;color:var(--mut);font-family:"Instrument Sans",sans-serif;font-weight:400;font-size:.9rem}
+summary::after{content:"+";font-size:1.4rem;color:var(--acc);transition:transform .25s}
+details[open] summary::after{transform:rotate(45deg)}
+details ul{margin:0;padding:0 20px 18px 40px}
+li{margin:5px 0;max-width:70ch}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px 40px}
+.it b{font-weight:600}.it small{display:block;color:var(--mut)}.it{margin-bottom:14px}
+svg text{fill:var(--mut);font-size:11px;font-family:"Instrument Sans",sans-serif}
+.pt{fill:var(--acc);opacity:.75;cursor:pointer;transition:r .2s}
+.pt:hover,.pt:focus{opacity:1;r:8}
+#tip{min-height:1.6em;color:var(--ink);font-size:.92rem;margin:6px 0 0}
+footer{padding:46px 0 80px;border-top:1px solid var(--line)}
+footer h2{font-size:1.8rem;margin-bottom:8px}
+footer p{color:var(--mut);margin:0 0 18px}
+.fab{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));box-shadow:0 4px 14px rgba(0,0,0,.2)}
+.rv{opacity:0;transform:translateY(14px);transition:opacity .6s,transform .6s}
+.rv.in{opacity:1;transform:none}
+@media (max-width:780px){.grid,.two{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.hero{padding-top:36px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><a href="#process">Process</a><a href="#casestudy">Case study</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="#contact">Contact</a><button id="theme" type="button" aria-label="Toggle dark mode">Dark / light</button></div></nav>
+
+<header class="hero"><div class="wrap grid">
+<div>
+<h1>Raghavi Ganesraja Abiganes</h1>
+<p class="role">Finance and accounts professional, part-qualified ACCA</p>
+<p class="lede">MSc Finance (Banking) from Coventry University, with hands-on experience in payables, receivables, reconciliations and month-end reporting. I’m seeking Finance Assistant, Accounts Assistant or Bookkeeping roles at banks and corporates. Full right to work in the UK.</p>
+<div class="btns"><a class="btn p" href="mailto:Raghavi.rs22@gmail.com">Email me</a><a class="btn" href="#experience">See my experience</a></div>
+</div>
+<aside class="card" aria-label="Interactive bank reconciliation">
+<h2>Try it: bank reconciliation</h2>
+<div class="row"><span class="l">Balance per cash book</span><span>18,980.00</span></div>
+<div class="row"><span class="l">Balance per bank statement</span><span>18,450.00</span></div>
+<div class="row" id="r1"><span class="chk">✓</span><span class="l">Deposit in transit</span><span>2,310.00</span></div>
+<div class="row" id="r2"><span class="chk">✓</span><span class="l">Unpresented payments</span><span>(1,780.00)</span></div>
+<div class="diff" id="diff"><span>Difference</span><b id="dv">530.00</b></div>
+<div class="cardfoot"><p class="note">Illustrative figures.</p><button class="btn" id="rec" type="button">Reconcile</button></div>
+</aside>
+</div></header>
+
+<section id="stats"><div class="wrap">
+<div class="stats">
+<div class="stat"><b data-n="5">0</b><span>ACCA papers completed</span></div>
+<div class="stat"><b data-n="40" data-pre="25–">0</b><span>supplier invoices a week, 100% accurate</span></div>
+<div class="stat"><b data-n="0">0</b><span>reconciliation discrepancies</span></div>
+<div class="stat"><b data-n="7">0</b><span>professional certifications</span></div>
+</div></div></section>
+
+<section id="process"><div class="wrap">
+<h2 class="t">How I process an invoice</h2>
+<p class="sub">Select a step to see what I check. This is the payables routine I follow in Tally, SAP FICO and Xero.</p>
+<div class="steps" id="steps" role="tablist"></div>
+<div class="card"><h3 id="sh" style="font-size:1.2rem;margin-bottom:6px"></h3><p id="sd" style="margin:0;color:var(--mut)"></p></div>
+</div></section>
+
+<section id="casestudy"><div class="wrap">
+<style>.dp{padding:0 20px 18px}.tw{overflow-x:auto}.rt{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:.95rem}.rt caption{text-align:left;font-weight:600;padding:0 0 6px}.rt td{padding:8px 0;border-bottom:1px dashed var(--line)}.rt td:last-child{text-align:right;white-space:nowrap;padding-left:16px}.rt tr.tot td{border-top:2px solid var(--ink);border-bottom:0;font-weight:600}.rt tr.z td:last-child{color:var(--acc)}.dp ol{margin:0;padding-left:1.2em}.dp p{margin:0 0 10px;max-width:70ch}</style>
+<h2 class="t">Case study: month-end bank reconciliation</h2>
+<p class="sub">Northfield Supplies Ltd, 31 October 2026. All figures are fictional and created to show my method. No employer data is used.</p>
+<details open><summary><div><h3>The problem</h3><small>Bank and cash book do not agree</small></div></summary><div class="dp"><p>At month-end the bank statement shows £21,430.00 but the cash book shows £22,095.00, a difference of £665.00. My job is to explain every pound of it.</p><ol><li>Tick off every item that appears in both records.</li><li>List what is left in the cash book only (timing differences, such as a deposit not yet cleared).</li><li>List what is left on the statement only (items I have not yet recorded).</li><li>Check for recording errors, such as transposed digits.</li><li>Post journals for items missing from the cash book.</li><li>Prove both sides reach the same adjusted balance, then pass it for review.</li></ol></div></details>
+<details><summary><div><h3>The reconciliation</h3><small>Both sides reach £22,840.00</small></div></summary><div class="dp"><div class="tw"><table class="rt"><caption>Bank side</caption><tbody>
+<tr><td>Balance per bank statement</td><td>21,430.00</td></tr>
+<tr><td>Add: deposit in transit (receipt banked 30 Oct)</td><td>3,200.00</td></tr>
+<tr><td>Less: unpresented cheque 1048</td><td>(1,150.00)</td></tr>
+<tr><td>Less: unpresented cheque 1051</td><td>(640.00)</td></tr>
+<tr class="tot"><td>Adjusted bank balance</td><td>22,840.00</td></tr></tbody></table></div>
+<div class="tw" style="margin-top:22px"><table class="rt"><caption>Cash book side</caption><tbody>
+<tr><td>Balance per cash book before adjustments</td><td>22,095.00</td></tr>
+<tr><td>Add: customer BACS receipt not yet recorded</td><td>1,200.00</td></tr>
+<tr><td>Less: bank charges not yet recorded</td><td>(45.00)</td></tr>
+<tr><td>Less: insurance direct debit not yet recorded</td><td>(320.00)</td></tr>
+<tr><td>Less: error, cheque 1045 recorded as 450.00 but paid 540.00</td><td>(90.00)</td></tr>
+<tr class="tot"><td>Adjusted cash book balance</td><td>22,840.00</td></tr>
+<tr class="tot z"><td>Difference</td><td>0.00</td></tr></tbody></table></div></div></details>
+<details><summary><div><h3>Journals I would post</h3><small>To correct the cash book</small></div></summary><div class="dp"><div class="tw"><table class="rt"><caption>Adjusting entries</caption><tbody>
+<tr><td>Dr Bank 1,200.00 / Cr Trade receivables 1,200.00</td><td>BACS receipt from customer</td></tr>
+<tr><td>Dr Bank charges 45.00 / Cr Bank 45.00</td><td>Monthly bank fees</td></tr>
+<tr><td>Dr Insurance expense 320.00 / Cr Bank 320.00</td><td>Direct debit</td></tr>
+<tr><td>Dr Trade payables 90.00 / Cr Bank 90.00</td><td>Correct cheque 1045 error</td></tr></tbody></table></div></div></details>
+<details><summary><div><h3>Controls and follow-up</h3><small>What keeps it accurate every month</small></div></summary><ul>
+<li>Reconcile every month, soon after the statement arrives, so problems are caught early.</li>
+<li>Have someone other than the preparer review and sign off the reconciliation.</li>
+<li>Chase unpresented cheques and investigate any item I cannot match to a document.</li>
+<li>Flag cheques older than six months, which banks treat as stale.</li>
+<li>Keep the statement, the cash book and supporting documents together for audit.</li></ul></details>
+</div></section>
+
+<section id="experience"><div class="wrap">
+<h2 class="t">Experience</h2>
+<p class="sub">Select a role to expand it.</p>
+<details open><summary><div><h3>Account and Finance Assistant Intern</h3><small>Dymora Limited, London · Mar 2026 to present</small></div></summary><ul>
+<li>Record daily transactions and prepare bank reconciliation statements, keeping documentation audit-ready.</li>
+<li>Process supplier invoices, track due dates and maintain the AP/AR tracker.</li>
+<li>Support payroll, expense claims, monthly management accounts and VAT return preparation.</li>
+<li>Help build cash flow forecasts and run budget versus actual variance analysis.</li>
+<li>Support Companies House filings and compliance deadlines; use AI tools to speed up reconciliation and reporting.</li></ul></details>
+<details><summary><div><h3>Warehouse Associate (part-time)</h3><small>Amazon, UK · Oct 2025 to present</small></div></summary><ul>
+<li>Met accuracy and productivity targets with handheld scanners and flagged stock discrepancies in inventory checks.</li>
+<li>Kept up this role alongside full-time MSc study and the finance internship.</li></ul></details>
+<details><summary><div><h3>Accounts Associate</h3><small>Designers Resource, India · Nov 2023 to Jan 2025</small></div></summary><ul>
+<li>Processed 25 to 40 supplier invoices a week in Tally ERP with 100% accuracy.</li>
+<li>Performed bank and ledger reconciliations, resolving discrepancies before month-end close.</li>
+<li>Issued customer invoices, chased overdue receivables and handled vendor queries.</li>
+<li>Used SAP FICO in live workflows and flagged budget variances to management.</li></ul></details>
+<details><summary><div><h3>Audit Intern</h3><small>C Selvan Auditor Office, India · Mar to Jun 2022</small></div></summary><ul>
+<li>Reviewed bookkeeping records, journals and ledgers for compliance and corrected discrepancies.</li>
+<li>Prepared audit documentation and helped draft financial statements under deadline.</li></ul></details>
+</div></section>
+
+<section id="skills"><div class="wrap">
+<h2 class="t">Skills</h2>
+<div class="tabs" role="tablist" id="tabs"></div>
+<div class="tags" id="tags" aria-live="polite"></div>
+</div></section>
+
+<section id="education"><div class="wrap">
+<h2 class="t">Education and qualifications</h2>
+<div class="two" style="margin-top:20px">
+<div>
+<div class="it"><b>MSc Finance (Banking Pathway)</b><small>Coventry University, 2025 to 2026</small></div>
+<div class="it"><b>BCom Professional Accounting</b><small>KGISL, India, 2020 to 2023</small></div>
+<div class="it"><b>ACCA, part-qualified</b><small>5 papers completed, still studying</small></div>
+<div class="it"><b>CMI</b><small>Completed alongside the MSc</small></div>
+</div>
+<div>
+<div class="it"><b>Bloomberg Market Concepts</b><small>2026</small></div>
+<div class="it"><b>Bloomberg Finance Fundamentals</b><small>2025</small></div>
+<div class="it"><b>SAP FICO certification</b><small>KGCAS, 2022</small></div>
+<div class="it"><b>Banking and Finance; Financial Markets</b><small>NSE Academy, 2021 and 2022</small></div>
+</div></div>
+<div class="card" style="margin-top:10px">
+<h3 style="font-size:1.2rem;margin-bottom:4px">Dissertation: impact of capital adequacy on bank profitability</h3>
+<p class="sub" style="margin:0 0 6px">Quantitative analysis in Gretl and Stata. The chart below is an illustration of the question I studied, not my results. Hover or tab through the points.</p>
+<svg viewBox="0 0 560 220" role="img" aria-label="Illustrative scatter of capital adequacy against return on assets" style="width:100%;height:auto">
+<line x1="50" y1="190" x2="540" y2="190" stroke="var(--line)"/><line x1="50" y1="15" x2="50" y2="190" stroke="var(--line)"/>
+<text x="295" y="212" text-anchor="middle">Capital adequacy ratio (%)</text><text x="14" y="105" transform="rotate(-90 14 105)" text-anchor="middle">Return on assets (%)</text>
+<g id="pts"></g></svg>
+<p id="tip">Select a point.</p>
+</div>
+</div></section>
+
+<section><div class="wrap">
+<h2 class="t">Highlights</h2>
+<ul style="margin-top:14px">
+<li>Zero reconciliation discrepancies across daily cash and bank reconciliations in several finance roles.</li>
+<li>Completed a full-time MSc, a finance internship, a CMI qualification and part-time warehouse work together.</li>
+<li>Early hands-on experience with AI-driven finance automation in a GovTech/FinTech startup.</li>
+<li>Took part in a Guinness World Record PechaKucha presentation on business strategy.</li></ul>
+</div></section>
+
+<footer id="contact"><div class="wrap">
+<h2>Let’s talk</h2>
+<p>Available for temporary, contract and permanent finance roles in the UK.</p>
+<a class="btn p" href="mailto:Raghavi.rs22@gmail.com">Raghavi.rs22@gmail.com</a>
+</div></footer>
+<a class="btn p fab" href="mailto:Raghavi.rs22@gmail.com">Email me</a>
+
+<script>
+(function(){
+var RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+var $=function(i){return document.getElementById(i)};
+// theme
+$('theme').onclick=function(){var r=document.documentElement,d=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;r.dataset.theme=d?'light':'dark'};
+// reconciliation
+var fmt=function(n){var s=Math.abs(n).toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2});return n<0?'('+s+')':s};
+var dv=$('dv'),df=$('diff'),btn=$('rec'),busy=false,cur=530;
+function setDiff(v){cur=v;dv.textContent=fmt(v);df.classList.toggle('zero',v===0)}
+function anim(to,cb){var from=cur,t0=null,d=RM?0:700;(function f(t){if(t0===null)t0=t;var p=d?Math.min((t-t0)/d,1):1;setDiff(p===1?to:Math.round(from+(to-from)*p*100)/100);p<1?requestAnimationFrame(f):cb&&cb()})(performance.now())}
+btn.onclick=function(){
+ if(busy)return;
+ if(btn.textContent==='Reset'){$('r1').classList.remove('ok');$('r2').classList.remove('ok');setDiff(530);btn.textContent='Reconcile';return}
+ busy=true;
+ setTimeout(function(){$('r1').classList.add('ok');anim(-1780,function(){setTimeout(function(){$('r2').classList.add('ok');anim(0,function(){busy=false;btn.textContent='Reset'})},RM?0:400)})},RM?0:300)
+};
+// counters
+function count(el){var n=+el.dataset.n,pre=el.dataset.pre||'',t0=null;if(RM||n===0){el.textContent=pre+n;return}(function f(t){if(!t0)t0=t;var p=Math.min((t-t0)/1100,1);el.textContent=pre+Math.round(n*p);p<1&&requestAnimationFrame(f)})(performance.now())}
+// invoice flow
+var S=[['Receive','Log the invoice the day it arrives and match it to the supplier record and purchase order.'],['Check','Verify the amounts, VAT and bank details, and flag any mismatch with the order or delivery.'],['Code','Assign the correct ledger account and cost centre so reporting stays accurate.'],['Approve','Route to the budget holder, keeping a clear audit trail of who approved what.'],['Pay','Schedule against the due date to protect supplier relationships and cash flow.'],['Reconcile','Match the payment to the bank statement and clear the item from the ledger.']];
+var sb=$('steps'),idx=0,timer=null;
+S.forEach(function(s,i){var b=document.createElement('button');b.className='step';b.type='button';b.setAttribute('role','tab');b.innerHTML='<i>'+(i+1)+'</i>'+s[0];b.onclick=function(){stop();show(i)};sb.appendChild(b)});
+function show(i){idx=i;[].forEach.call(sb.children,function(c,k){c.classList.toggle('on',k<=i);c.classList.toggle('cur',k===i);c.setAttribute('aria-selected',k===i)});$('sh').textContent=S[i][0];$('sd').textContent=S[i][1]}
+function stop(){clearInterval(timer);timer=null}
+show(0);
+function play(){if(RM||timer)return;var i=0;timer=setInterval(function(){i++;if(i>=S.length){stop();return}show(i)},1500)}
+// skills
+var K={'Accounting':['Accounts payable','Accounts receivable','Bank reconciliation','Ledger management','Invoice processing','Month-end close','Journal entries','Bookkeeping'],'Reporting':['Management accounts','Financial controls','KPI analysis','P&L monitoring','Audit support','Financial statements','IFRS'],'Systems':['Excel (VLOOKUP, pivots)','SAP FICO','Tally ERP','Xero','QuickBooks','Sage','Bloomberg Terminal','Stata','Gretl'],'Tax and compliance':['VAT returns','Making Tax Digital','HMRC compliance','Corporation tax basics','Companies House filings']};
+var tb=$('tabs'),tg=$('tags');
+Object.keys(K).forEach(function(k,i){var b=document.createElement('button');b.className='tab';b.type='button';b.textContent=k;b.setAttribute('role','tab');b.onclick=function(){[].forEach.call(tb.children,function(c){c.setAttribute('aria-selected',c===b)});tg.innerHTML='';K[k].forEach(function(x,j){var s=document.createElement('span');s.textContent=x;s.style.animationDelay=j*40+'ms';tg.appendChild(s)})};tb.appendChild(b);if(!i)b.click()});
+// chart (illustrative)
+var P=[[6,.4],[8,.7],[9.5,.6],[11,.9],[12,.8],[13.5,1.1],[15,1.0],[17,1.3]],g=$('pts'),NS='http://www.w3.org/2000/svg';
+P.forEach(function(p){var c=document.createElementNS(NS,'circle');c.setAttribute('class','pt');c.setAttribute('r',6);c.setAttribute('cx',50+(p[0]-4)*35);c.setAttribute('cy',190-p[1]*130);c.setAttribute('tabindex',0);c.setAttribute('aria-label','Capital adequacy '+p[0]+'%, return on assets '+p[1]+'%');var f=function(){$('tip').textContent='Illustrative bank: capital adequacy '+p[0]+'%, return on assets '+p[1]+'%.'};c.onmouseenter=f;c.onfocus=f;c.onclick=f;g.appendChild(c)});
+// reveal + triggers
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var el=e.target;io.unobserve(el);if(el.id==='stats')[].forEach.call(el.querySelectorAll('[data-n]'),count);if(el.id==='process')play();el.classList.add('in')})},{threshold:.25});
+['stats','process'].forEach(function(i){io.observe($(i))});
+[].forEach.call(document.querySelectorAll('details,.stat,.card'),function(e){e.classList.add('rv');io.observe(e)});
+if(RM)[].forEach.call(document.querySelectorAll('[data-n]'),count);
+})();
+</script>
+</body>
+</html>
